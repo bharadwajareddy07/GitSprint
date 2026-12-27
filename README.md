@@ -1,6 +1,6 @@
 # GitSprint
 
-An interactive, browser-based puzzle game for mastering Git. Type real Git commands in a simulated terminal to transform a repository from its starting state into the target state—no backend or local Git installation required.
+An interactive, browser-based game for mastering Git. Type real Git commands in a simulated terminal to transform a repository from its starting state into the target state—no backend or local Git installation required .Tracks progress through the indexex-db
 
 ## Overview
 
