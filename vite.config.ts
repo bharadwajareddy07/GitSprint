@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 
 export default defineConfig({
-  base: '/git-quest/',
+  base: '/GitSprint/',
   plugins: [react()],
   resolve: {
     alias: {

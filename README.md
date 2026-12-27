@@ -66,7 +66,3 @@ tests/
 └── levels/          # Level and win-condition tests
 docs/                # Architecture, level design guide, and product specification
 ```
-
-## Contributing
-
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions, code style guidelines, and how to author new levels.
