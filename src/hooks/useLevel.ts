@@ -67,8 +67,11 @@ export function getVisibleMessages(
   });
 }
 
-export function useLevel(scenario: Scenario): LevelState {
-  const engine = useGitEngine(scenario.startingState);
+export function useLevel(
+  scenario: Scenario,
+  onCommand?: Parameters<typeof useGitEngine>[1],
+): LevelState {
+  const engine = useGitEngine(scenario.startingState, onCommand);
 
   const isWon = useMemo(
     () =>

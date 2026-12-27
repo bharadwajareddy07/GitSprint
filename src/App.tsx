@@ -1,29 +1,34 @@
-// App.tsx — Root component: view routing between LevelSelector and GameSession
+// App.tsx — Root router connecting AppShell pages and the Mission Workspace
+
+import { useEffect } from 'react';
 
 import { GameProvider, useGame } from '@/context/GameContext';
 import { useLevel } from '@/hooks/useLevel';
+import { AppShell } from '@/components/layout/AppShell';
 import { AppLayout } from '@/components/layout/AppLayout';
-import { LevelSelector } from '@/components/panels/LevelSelector/LevelSelector';
+import { OverviewPage } from '@/pages/Overview/OverviewPage';
+import { LearningPathPage } from '@/pages/LearningPath/LearningPathPage';
+import { MissionsPage } from '@/pages/Missions/MissionsPage';
+import { PlaygroundPage } from '@/pages/Playground/PlaygroundPage';
+import { AchievementsPage } from '@/pages/Achievements/AchievementsPage';
+import { SettingsPage } from '@/pages/Settings/SettingsPage';
 
 function GameRouter() {
-  const { view } = useGame();
+  const { activePage } = useGame();
 
-  if (view === 'selector') {
-    return <LevelSelectorView />;
+  if (activePage === 'workspace') {
+    return <GameSession />;
   }
 
-  return <GameSession />;
-}
-
-function LevelSelectorView() {
-  const { allLevels, progress, switchLevel } = useGame();
-
   return (
-    <LevelSelector
-      levels={allLevels}
-      progress={progress}
-      onSelectLevel={switchLevel}
-    />
+    <AppShell>
+      {activePage === 'overview' && <OverviewPage />}
+      {activePage === 'learning-path' && <LearningPathPage />}
+      {activePage === 'missions' && <MissionsPage />}
+      {activePage === 'playground' && <PlaygroundPage />}
+      {activePage === 'achievements' && <AchievementsPage />}
+      {activePage === 'settings' && <SettingsPage />}
+    </AppShell>
   );
 }
 
@@ -49,7 +54,6 @@ function GameSession() {
   );
 }
 
-/** Inner component that actually runs useLevel — remounts on sessionKey change */
 function GameSessionInner({
   scenario,
   onNextLevel,
@@ -63,26 +67,22 @@ function GameSessionInner({
   onRecordScore: (levelId: string, stars: number, moves: number) => void;
   onShowSelector: () => void;
 }) {
-  const level = useLevel(scenario);
+  const { trackCommand } = useGame();
+  const level = useLevel(scenario, trackCommand);
 
-  const handleNextLevel = () => {
-    onNextLevel();
-  };
-
-  const handleRetry = () => {
-    onRetry();
-  };
-
-  // Record score when level is won
-  if (level.isWon) {
-    onRecordScore(scenario.id, level.score, level.engine.commandCount);
-  }
+  useEffect(() => {
+    if (level.isWon) {
+      onRecordScore(scenario.id, level.score, level.engine.commandCount);
+    }
+  }, [level.isWon, level.score, level.engine.commandCount, scenario.id, onRecordScore]);
 
   return (
     <AppLayout
       level={level}
-      onNextLevel={handleNextLevel}
-      onRetry={handleRetry}
+      onNextLevel={() => {
+        onNextLevel();
+      }}
+      onRetry={onRetry}
       onShowSelector={onShowSelector}
     />
   );

@@ -7,14 +7,17 @@ import { checkout } from './commands/checkout';
 import { cherryPick } from './commands/cherryPick';
 import { commit } from './commands/commit';
 import { diff } from './commands/diff';
+import { init } from './commands/init';
 import { log } from './commands/log';
 import { merge } from './commands/merge';
+import { pull } from './commands/pull';
 import { push } from './commands/push';
 import { rebase } from './commands/rebase';
 import { reflog } from './commands/reflog';
 import { reset } from './commands/reset';
 import { stash } from './commands/stash';
 import { status } from './commands/status';
+import { switchBranch } from './commands/switch';
 
 /** Registry of supported command handlers */
 const handlers: Record<string, CommandHandler> = {
@@ -24,14 +27,17 @@ const handlers: Record<string, CommandHandler> = {
   'cherry-pick': cherryPick,
   commit,
   diff,
+  init,
   log,
   merge,
+  pull,
   push,
   rebase,
   reflog,
   reset,
   stash,
   status,
+  switch: switchBranch,
 };
 
 /**

@@ -45,9 +45,9 @@ export function WorkingTreePanel({ state }: WorkingTreePanelProps) {
     conflicted.length === 0;
 
   return (
-    <div className="w-56 bg-panel-900 border-r border-accent-400/10 overflow-y-auto flex flex-col text-sm">
-      <div className="px-3 py-2 border-b border-panel-700 font-semibold text-accent-400/70 uppercase tracking-wider text-xs">
-        &#x23FA; Working Tree
+    <div className="w-full md:w-56 max-h-48 md:max-h-none bg-panel-900 border-b md:border-b-0 md:border-r border-panel-700 overflow-y-auto flex flex-col text-sm flex-shrink-0">
+      <div className="px-3 py-2 border-b border-panel-700 font-semibold text-panel-400 uppercase tracking-wider text-xs">
+        Working Tree
       </div>
 
       {isEmpty && (

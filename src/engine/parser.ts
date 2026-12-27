@@ -10,6 +10,7 @@ const SUPPORTED_COMMANDS = new Set([
   'cherry-pick',
   'commit',
   'diff',
+  'init',
   'log',
   'merge',
   'pull',
@@ -19,6 +20,7 @@ const SUPPORTED_COMMANDS = new Set([
   'reset',
   'stash',
   'status',
+  'switch',
 ]);
 
 /**

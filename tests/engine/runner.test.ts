@@ -56,9 +56,10 @@ describe('runCommand', () => {
 
   it('should return error for unimplemented commands', () => {
     const state = createStateWithCommit('init');
-    const parseResult = parseCommand('git pull');
-    if (!parseResult.success) throw new Error('parse failed');
-    const result = runCommand(parseResult.parsed, state);
+    const result = runCommand(
+      { command: 'bisect', args: [], flags: {}, raw: 'git bisect' },
+      state,
+    );
     expect(result.success).toBe(false);
     expect(result.output).toContain('not yet implemented');
   });

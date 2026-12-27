@@ -6,6 +6,7 @@ import type { RepoState } from '@/engine/types';
 import type { Scenario } from '@/levels/schema';
 import { TIER_TO_DIFFICULTY, DIFFICULTY_LABELS } from '@/levels/schema';
 import { useTheme } from '@/hooks/useTheme';
+import { useGame } from '@/context/GameContext';
 
 interface TopBarProps {
   state: RepoState;
@@ -33,7 +34,8 @@ export function TopBar({
   canUndo,
   onShowSelector,
 }: TopBarProps) {
-  const [showHints, setShowHints] = useState(false);
+  const { preferences } = useGame();
+  const [showHints, setShowHints] = useState(preferences.showHintsByDefault);
   const { theme, toggleTheme } = useTheme();
 
   const branchDisplay =

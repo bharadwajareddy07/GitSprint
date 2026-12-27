@@ -40,7 +40,7 @@
   html, body {
     background-color: var(--bg-main);
     color: var(--text-primary);
-    @apply font-mono antialiased;
+    @apply font-sans antialiased transition-colors duration-150;
   }
 
   ::-webkit-scrollbar {

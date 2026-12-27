@@ -1,8 +1,9 @@
-// components/layout/AppLayout.tsx — Main application layout
+// components/layout/AppLayout.tsx — Responsive Mission Workspace layout
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 import type { LevelState } from '@/hooks/useLevel';
+import { useGame } from '@/context/GameContext';
 import { resolveConflict } from '@/components/panels/ConflictPicker/ConflictPicker';
 import { rebaseApply } from '@/engine/commands/rebase';
 import type { RebaseAction } from '@/components/panels/RebasePicker/RebasePicker';
@@ -22,25 +23,36 @@ interface AppLayoutProps {
   onShowSelector: () => void;
 }
 
-export function AppLayout({ level, onNextLevel, onRetry, onShowSelector }: AppLayoutProps) {
+export function AppLayout({
+  level,
+  onNextLevel,
+  onRetry,
+  onShowSelector,
+}: AppLayoutProps) {
+  const { trackConflictResolved } = useGame();
   const { engine, scenario, isWon, visibleMessages, score } = level;
-  const { state, log, execute, lastRebaseInteractive, clearRebaseInteractive } = engine;
+  const {
+    state,
+    log,
+    execute,
+    clearLog,
+    lastRebaseInteractive,
+    clearRebaseInteractive,
+  } = engine;
 
-  // Track which conflict file is currently being shown in the picker.
-  // null means no picker is open.
   const [activeConflict, setActiveConflict] = useState<string | null>(null);
+  const [mobileTab, setMobileTab] = useState<'terminal' | 'repo' | 'briefing'>(
+    'terminal',
+  );
 
-  // Auto-open conflict picker when new conflicts appear
   const conflictedFiles = Object.entries(state.workingTree.files)
     .filter(([, f]) => f.status === 'conflicted')
     .map(([name]) => name);
 
   useEffect(() => {
-    // If there are conflicts and no picker is open, open the first one
     if (conflictedFiles.length > 0 && activeConflict === null) {
       setActiveConflict(conflictedFiles[0] ?? null);
     }
-    // If the active conflict was resolved, check if there are more
     if (activeConflict && !conflictedFiles.includes(activeConflict)) {
       if (conflictedFiles.length > 0) {
         setActiveConflict(conflictedFiles[0] ?? null);
@@ -50,14 +62,17 @@ export function AppLayout({ level, onNextLevel, onRetry, onShowSelector }: AppLa
     }
   }, [conflictedFiles, activeConflict]);
 
+  const resolvedCountRef = useRef(0);
+  useEffect(() => {
+    resolvedCountRef.current = 0;
+  }, [scenario.id]);
+
   const handleResolve = useCallback(
     (filename: string, resolvedContent: string) => {
-      // Apply conflict resolution via the pure resolveConflict function,
-      // then patch the engine state directly (no command count increment).
       const newState = resolveConflict(state, filename, resolvedContent);
       engine.patchState(newState);
+      trackConflictResolved();
 
-      // Move to next conflict or close
       const remaining = conflictedFiles.filter((f) => f !== filename);
       if (remaining.length > 0) {
         setActiveConflict(remaining[0] ?? null);
@@ -65,14 +80,13 @@ export function AppLayout({ level, onNextLevel, onRetry, onShowSelector }: AppLa
         setActiveConflict(null);
       }
     },
-    [state, engine, conflictedFiles],
+    [state, engine, conflictedFiles, trackConflictResolved],
   );
 
   const handleDismissConflict = useCallback(() => {
     setActiveConflict(null);
   }, []);
 
-  // Handle interactive rebase apply
   const handleRebaseApply = useCallback(
     (actions: Array<{ hash: string; action: RebaseAction }>) => {
       if (!lastRebaseInteractive) return;
@@ -87,11 +101,16 @@ export function AppLayout({ level, onNextLevel, onRetry, onShowSelector }: AppLa
     clearRebaseInteractive();
   }, [clearRebaseInteractive]);
 
-  const activeConflictFile =
-    activeConflict ? state.workingTree.files[activeConflict] : undefined;
+  const activeConflictFile = activeConflict
+    ? state.workingTree.files[activeConflict]
+    : undefined;
+
+  const commandSuggestions = scenario.concepts
+    .slice(0, 3)
+    .map((c) => (c.startsWith('git ') ? c : `git ${c}`));
 
   return (
-    <div className="h-screen flex flex-col bg-panel-950 text-gray-100 font-mono">
+    <div className="h-screen flex flex-col bg-panel-950 text-panel-100 overflow-hidden">
       {/* Top Bar */}
       <TopBar
         state={state}
@@ -103,17 +122,67 @@ export function AppLayout({ level, onNextLevel, onRetry, onShowSelector }: AppLa
         onShowSelector={onShowSelector}
       />
 
-      {/* Slack Panel */}
-      <SlackPanel messages={visibleMessages} />
+      {/* Mobile section switcher */}
+      <div className="flex lg:hidden border-b border-panel-700 bg-panel-900">
+        {(
+          [
+            { id: 'terminal', label: 'Terminal' },
+            { id: 'repo', label: 'Repository & Graph' },
+            { id: 'briefing', label: 'Briefing' },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setMobileTab(tab.id)}
+            className={`flex-1 py-2 text-xs font-medium border-b-2 transition-colors ${
+              mobileTab === tab.id
+                ? 'border-accent-500 text-panel-100 bg-panel-800/50'
+                : 'border-transparent text-panel-400'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
 
-      {/* Main content: Working Tree + Graph */}
-      <div className="flex flex-1 min-h-0">
+      {/* Desktop: Briefing strip + WorkingTree/Graph + Terminal */}
+      <div
+        className={`${
+          mobileTab === 'briefing' ? 'block' : 'hidden'
+        } lg:block`}
+      >
+        <SlackPanel messages={visibleMessages} />
+      </div>
+
+      {/* Main Repository Visualization (Working Tree + Graph) */}
+      <div
+        className={`${
+          mobileTab === 'repo' ? 'flex' : 'hidden'
+        } lg:flex flex-1 min-h-0 flex-col md:flex-row`}
+      >
         <WorkingTreePanel state={state} />
-        <GraphPanel state={state} targetState={scenario.targetState} startingState={scenario.startingState} executedCommands={engine.executedCommands} />
+        <GraphPanel
+          state={state}
+          targetState={scenario.targetState}
+          startingState={scenario.startingState}
+          executedCommands={engine.executedCommands}
+        />
       </div>
 
       {/* Terminal */}
-      <Terminal lines={log} onExecute={execute} />
+      <div
+        className={`${
+          mobileTab === 'terminal' ? 'flex flex-1 min-h-0' : 'hidden'
+        } lg:block`}
+      >
+        <Terminal
+          lines={log}
+          onExecute={execute}
+          onClear={clearLog}
+          suggestions={commandSuggestions.length > 0 ? commandSuggestions : undefined}
+          className={mobileTab === 'terminal' ? 'flex-1 h-full' : undefined}
+        />
+      </div>
 
       {/* Conflict Picker modal */}
       {activeConflict && activeConflictFile && (
@@ -125,7 +194,16 @@ export function AppLayout({ level, onNextLevel, onRetry, onShowSelector }: AppLa
         />
       )}
 
-      {/* Level Complete overlay */}
+      {/* Interactive Rebase Picker modal */}
+      {lastRebaseInteractive && (
+        <RebasePicker
+          info={lastRebaseInteractive}
+          onApply={handleRebaseApply}
+          onCancel={handleRebaseCancel}
+        />
+      )}
+
+      {/* Level Complete modal */}
       {isWon && (
         <LevelComplete
           title={scenario.title}
@@ -135,15 +213,6 @@ export function AppLayout({ level, onNextLevel, onRetry, onShowSelector }: AppLa
           onNextLevel={onNextLevel}
           onRetry={onRetry}
           onShowSelector={onShowSelector}
-        />
-      )}
-
-      {/* Interactive Rebase Picker modal */}
-      {lastRebaseInteractive && (
-        <RebasePicker
-          info={lastRebaseInteractive}
-          onApply={handleRebaseApply}
-          onCancel={handleRebaseCancel}
         />
       )}
     </div>

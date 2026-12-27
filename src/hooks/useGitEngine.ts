@@ -55,10 +55,22 @@ export interface GitEngine {
   /** Set when an interactive rebase command is executed; cleared after apply/cancel */
   lastRebaseInteractive: RebaseInteractiveInfo | null;
   /** Clear the interactive rebase signal (called after apply or cancel) */
-  clearRebaseInteractive: () => void;
+    clearRebaseInteractive: () => void;
+  /** Clear terminal output log */
+  clearLog: () => void;
 }
 
-export function useGitEngine(initialState: RepoState): GitEngine {
+export function useGitEngine(
+  initialState: RepoState,
+  onCommand?: (telemetry: {
+    command: string;
+    success: boolean;
+    createdBranch: boolean;
+    committed: boolean;
+    merged: boolean;
+    pushed: boolean;
+  }) => void,
+): GitEngine {
   const [state, setState] = useState<RepoState>(initialState);
   const [log, setLog] = useState<TerminalLine[]>([]);
   const [commandCount, setCommandCount] = useState(0);
@@ -134,20 +146,32 @@ export function useGitEngine(initialState: RepoState): GitEngine {
       }
 
       // Track new branches created
+      let createdBranch = false;
       const branchesAfter = Object.keys(result.newState.branches);
       for (const branch of branchesAfter) {
         if (!branchesBefore.has(branch)) {
+          createdBranch = true;
           createdBranchesRef.current.add(branch);
           setCreatedBranches(new Set(createdBranchesRef.current));
         }
       }
 
       // Track commits
-      if (parsed.parsed.command === 'commit' && result.success) {
+      const committed = parsed.parsed.command === 'commit' && result.success;
+      if (committed) {
         setCommitCount((c) => c + 1);
       }
+
+      onCommand?.({
+        command: parsed.parsed.command,
+        success: result.success,
+        createdBranch,
+        committed,
+        merged: parsed.parsed.command === 'merge' && result.success,
+        pushed: parsed.parsed.command === 'push' && result.success,
+      });
     },
-    [state, log, commandCount, executedCommands, commitCount, createdBranches],
+    [state, log, commandCount, executedCommands, commitCount, createdBranches, onCommand],
   );
 
   const reset = useCallback((newState: RepoState) => {
@@ -184,6 +208,10 @@ export function useGitEngine(initialState: RepoState): GitEngine {
     setCanUndo(historyRef.current.length > 0);
   }, []);
 
+  const clearLog = useCallback(() => {
+    setLog([]);
+  }, []);
+
   // Check for conflicts in working tree
   const hasConflicts = Object.values(state.workingTree.files).some(
     (f) => f.status === 'conflicted',
@@ -204,5 +232,6 @@ export function useGitEngine(initialState: RepoState): GitEngine {
     canUndo,
     lastRebaseInteractive,
     clearRebaseInteractive,
+    clearLog,
   };
 }
