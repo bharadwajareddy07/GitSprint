@@ -43,27 +43,26 @@ export function CommitNode({ commit, x, y, textX, state, color, isActive }: Comm
 
   const decoText = decorations.length > 0 ? `(${decorations.join(', ')})` : '';
 
-  // Visual intensity based on active state
-  const hashFill = isActive ? '#555873' : '#333548';
-  const messageFill = isActive ? '#8b8ea5' : '#444660';
-  const decoFill = isActive ? '#f59e0b' : '#6b5a2e';
-  const circleFill = isHead ? '#f59e0b' : isActive ? color : `${color}66`;
-  const circleStroke = isHead ? '#fbbf24' : isActive ? '#3d4059' : '#2a2c3e';
+  // Visual intensity based on active state (neutral grayscale + emerald HEAD)
+  const hashFill = isActive ? '#737373' : '#525252';
+  const messageFill = isActive ? '#a3a3a3' : '#525252';
+  const decoFill = isActive ? '#22c55e' : '#15803d';
+  const circleFill = isHead ? '#22c55e' : isActive ? color : `${color}66`;
+  const circleStroke = isHead ? '#4ade80' : isActive ? '#525252' : '#303030';
   const circleStrokeWidth = isHead ? 2.5 : isActive ? 1.5 : 1;
 
   return (
     <g className="transition-all duration-300 ease-in-out">
-      {/* HEAD glow ring */}
+      {/* HEAD ring */}
       {isHead && (
         <circle
           cx={x}
           cy={y}
           r={10}
           fill="none"
-          stroke="#f59e0b"
-          strokeWidth={1}
-          strokeOpacity={0.3}
-          filter="url(#glow-amber)"
+          stroke="#22c55e"
+          strokeWidth={1.5}
+          strokeOpacity={0.45}
         />
       )}
 
@@ -75,7 +74,6 @@ export function CommitNode({ commit, x, y, textX, state, color, isActive }: Comm
         fill={circleFill}
         stroke={circleStroke}
         strokeWidth={circleStrokeWidth}
-        {...(isHead ? { filter: 'url(#glow-amber)' } : {})}
       />
 
       {/* Hash */}

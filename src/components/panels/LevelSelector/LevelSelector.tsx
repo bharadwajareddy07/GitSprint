@@ -22,24 +22,24 @@ function groupByTier(levels: Scenario[]): Record<number, Scenario[]> {
 
 const TIER_COLORS: Record<number, { badge: string; card: string; border: string }> = {
   1: {
-    badge: 'bg-green-600/60 text-green-200',
-    card: 'hover:border-green-500/40 hover:shadow-[0_0_12px_rgba(34,197,94,0.1)]',
-    border: 'border-green-900/40',
+    badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30',
+    card: 'hover:border-emerald-500/50',
+    border: 'border-panel-700',
   },
   2: {
-    badge: 'bg-blue-600/60 text-blue-200',
-    card: 'hover:border-blue-500/40 hover:shadow-[0_0_12px_rgba(59,130,246,0.1)]',
-    border: 'border-blue-900/40',
+    badge: 'bg-yellow-500/15 text-yellow-700 dark:text-yellow-400 border border-yellow-500/30',
+    card: 'hover:border-yellow-500/50',
+    border: 'border-panel-700',
   },
   3: {
-    badge: 'bg-orange-600/60 text-orange-200',
-    card: 'hover:border-orange-500/40 hover:shadow-[0_0_12px_rgba(249,115,22,0.1)]',
-    border: 'border-orange-900/40',
+    badge: 'bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/30',
+    card: 'hover:border-orange-500/50',
+    border: 'border-panel-700',
   },
   4: {
-    badge: 'bg-red-600/60 text-red-200',
-    card: 'hover:border-red-500/40 hover:shadow-[0_0_12px_rgba(239,68,68,0.1)]',
-    border: 'border-red-900/40',
+    badge: 'bg-red-500/15 text-red-700 dark:text-red-400 border border-red-500/30',
+    card: 'hover:border-red-500/50',
+    border: 'border-panel-700',
   },
 };
 
@@ -74,12 +74,12 @@ export function LevelSelector({
   const totalCompleted = Object.keys(progress).length;
 
   return (
-    <div className="h-screen bg-panel-950 text-gray-100 flex flex-col font-mono">
+    <div className="h-screen bg-panel-950 text-panel-100 flex flex-col font-mono">
       {/* Header with ASCII art banner */}
-      <div className="px-6 py-6 border-b border-accent-400/20 bg-panel-900">
+      <div className="px-6 py-6 border-b border-panel-700 bg-panel-900">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <div>
-            <pre className="text-accent-400 text-xs leading-tight text-glow select-none">
+            <pre className="text-accent-400 text-xs leading-tight select-none">
               {ASCII_BANNER}
             </pre>
             <p className="text-sm text-panel-400 mt-2 ml-2">
@@ -93,7 +93,7 @@ export function LevelSelector({
             </div>
             <div className="w-32 h-1.5 bg-panel-700 rounded-full mt-1 overflow-hidden">
               <div
-                className="h-full bg-accent-400 rounded-full transition-all duration-500 shadow-glow-sm"
+                className="h-full bg-accent-400 rounded-full transition-all duration-500"
                 style={{
                   width: `${(totalCompleted / levels.length) * 100}%`,
                 }}

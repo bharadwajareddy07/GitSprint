@@ -16,15 +16,15 @@ interface GraphPanelProps {
   executedCommands?: string[];
 }
 
-/** Warm-shifted lane colors */
+/** Graph lane colors (strictly no blue or cyan) */
 const LANE_COLORS = [
-  '#f59e0b', // amber (primary)
-  '#34d399', // emerald
-  '#f472b6', // pink
-  '#a78bfa', // purple
-  '#60a5fa', // blue
-  '#fb923c', // orange
-  '#38bdf8', // sky
+  '#22c55e', // emerald (primary)
+  '#eab308', // yellow
+  '#f97316', // orange
+  '#a3a3a3', // neutral gray
+  '#ef4444', // red
+  '#a855f7', // purple
+  '#ec4899', // pink
 ];
 
 interface LayoutNode {
@@ -279,16 +279,6 @@ export function GraphPanel({ state, targetState, startingState, executedCommands
   return (
     <div className="flex-1 overflow-auto bg-panel-950 p-2">
       <svg width={svgWidth} height={svgHeight} className="transition-all duration-300">
-        {/* SVG glow filter for HEAD node */}
-        <defs>
-          <filter id="glow-amber" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
 
         {/* Edges: draw lines from each commit to its parents */}
         {nodes.map((node) =>
@@ -344,7 +334,7 @@ export function GraphPanel({ state, targetState, startingState, executedCommands
             y={node.y}
             textX={node.textX}
             state={state}
-            color={LANE_COLORS[node.lane % LANE_COLORS.length] ?? '#f59e0b'}
+            color={LANE_COLORS[node.lane % LANE_COLORS.length] ?? '#22c55e'}
             isActive={node.isActive}
           />
         ))}

@@ -7,9 +7,9 @@ const CHARACTER_CONFIG: Record<
   SlackMessage['from'],
   { initials: string; color: string; borderColor: string; displayName: string }
 > = {
-  alex: { initials: 'A', color: 'bg-blue-500/20', borderColor: 'border-blue-500/50', displayName: 'Alex' },
-  sarah: { initials: 'S', color: 'bg-emerald-500/20', borderColor: 'border-emerald-500/50', displayName: 'Sarah' },
-  marcus: { initials: 'M', color: 'bg-purple-500/20', borderColor: 'border-purple-500/50', displayName: 'Marcus' },
+  alex: { initials: 'A', color: 'bg-yellow-500/15', borderColor: 'border-yellow-500/40', displayName: 'Alex' },
+  sarah: { initials: 'S', color: 'bg-emerald-500/15', borderColor: 'border-emerald-500/40', displayName: 'Sarah' },
+  marcus: { initials: 'M', color: 'bg-neutral-500/15', borderColor: 'border-neutral-500/40', displayName: 'Marcus' },
 };
 
 interface SlackMessageItemProps {

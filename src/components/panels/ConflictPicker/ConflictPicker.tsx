@@ -204,7 +204,7 @@ export function ConflictPicker({
         <div className="px-4 py-1.5 border-b border-panel-700 flex items-center gap-2 flex-shrink-0 bg-panel-800/80">
           <button
             onClick={acceptOurs}
-            className="px-3 py-1 bg-blue-600/80 hover:bg-blue-500 text-white text-xs font-medium rounded transition-colors"
+            className="px-3 py-1 bg-yellow-600/80 hover:bg-yellow-500 text-white text-xs font-medium rounded transition-colors"
           >
             Accept Current
           </button>
@@ -231,10 +231,10 @@ export function ConflictPicker({
           {/* Left: Ours (current branch) */}
           <SidePanel
             title="Current (Ours)"
-            titleColor="text-blue-400"
-            borderColor="border-blue-900/50"
+            titleColor="text-yellow-600 dark:text-yellow-400"
+            borderColor="border-yellow-500/30"
             diffResult={oursDiff}
-            highlightBg="bg-blue-950/40"
+            highlightBg="bg-yellow-500/10"
           />
 
           {/* Center: Editable result */}
@@ -253,7 +253,7 @@ export function ConflictPicker({
         {/* Footer with legend */}
         <div className="px-4 py-1.5 border-t border-panel-700 flex items-center gap-4 flex-shrink-0 text-[10px] text-panel-500">
           <span className="flex items-center gap-1">
-            <span className="inline-block w-3 h-2 rounded-sm bg-blue-950/60 border border-blue-800/30" />
+            <span className="inline-block w-3 h-2 rounded-sm bg-yellow-500/20 border border-yellow-500/30" />
             Changed in current
           </span>
           <span className="flex items-center gap-1">

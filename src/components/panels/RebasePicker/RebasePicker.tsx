@@ -19,9 +19,9 @@ interface RebasePickerProps {
 }
 
 const ACTION_COLORS: Record<RebaseAction, string> = {
-  pick: 'bg-blue-600/80 text-blue-100',
-  squash: 'bg-yellow-600/80 text-yellow-100',
-  drop: 'bg-red-600/80 text-red-100',
+  pick: 'bg-emerald-600/80 text-white',
+  squash: 'bg-yellow-600/80 text-white',
+  drop: 'bg-red-600/80 text-white',
 };
 
 const ACTION_LABELS: Record<RebaseAction, string> = {

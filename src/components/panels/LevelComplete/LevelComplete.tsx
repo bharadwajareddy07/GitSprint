@@ -36,13 +36,13 @@ export function LevelComplete({
 
   return (
     <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50">
-      <div className="bg-panel-800 border border-accent-500/20 rounded-lg shadow-2xl shadow-accent-900/10 max-w-sm w-full mx-4 text-center">
+      <div className="bg-panel-900 border border-panel-700 rounded-lg max-w-sm w-full mx-4 text-center">
         {/* Header */}
         <div className="px-6 pt-6 pb-2">
-          <div className="text-xs font-semibold text-accent-400 uppercase tracking-wider mb-1 text-glow-sm">
+          <div className="text-xs font-semibold text-accent-400 uppercase tracking-wider mb-1">
             &#x2736; Mission Complete &#x2736;
           </div>
-          <h2 className="text-xl font-bold text-gray-100">{title}</h2>
+          <h2 className="text-xl font-bold text-panel-100">{title}</h2>
         </div>
 
         {/* Stars */}
@@ -51,7 +51,7 @@ export function LevelComplete({
             <svg
               key={i}
               className={`w-10 h-10 transition-all duration-500 ${
-                filled ? 'text-accent-400 drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]' : 'text-panel-600'
+                filled ? 'text-accent-400' : 'text-panel-600'
               }`}
               style={{
                 animationDelay: `${i * 200}ms`,
@@ -67,17 +67,17 @@ export function LevelComplete({
 
         {/* Score details */}
         <div className="px-6 pb-4">
-          <p className="text-lg font-semibold text-accent-300 mb-2 text-glow-sm">
+          <p className="text-lg font-semibold text-accent-400 mb-2">
             {getMessage()}
           </p>
           <div className="text-sm text-panel-400 space-y-1">
             <p>
               Commands used:{' '}
-              <span className="text-gray-200 font-mono">{commandCount}</span>
+              <span className="text-panel-100 font-mono">{commandCount}</span>
             </p>
             <p>
               Par:{' '}
-              <span className="text-gray-200 font-mono">{par}</span>
+              <span className="text-panel-100 font-mono">{par}</span>
             </p>
           </div>
         </div>
@@ -99,7 +99,7 @@ export function LevelComplete({
           {onNextLevel && (
             <button
               onClick={onNextLevel}
-              className="flex-1 px-4 py-2 bg-accent-500 hover:bg-accent-400 text-panel-950 text-sm font-bold rounded transition-colors shadow-glow-sm"
+              className="flex-1 px-4 py-2 bg-accent-500 hover:bg-accent-600 text-white text-sm font-bold rounded transition-colors"
             >
               Next Level
             </button>

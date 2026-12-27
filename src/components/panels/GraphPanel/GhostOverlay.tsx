@@ -95,13 +95,13 @@ export function GhostOverlay({
   const LABEL_X = GHOST_X + 14;
   const FONT = "'JetBrains Mono', monospace";
 
-  // Colors
-  const SATISFIED_COLOR = '#34d399';
-  const UNSATISFIED_COLOR = '#3d4059';
-  const UNSATISFIED_TEXT = '#555873';
-  const DESC_UNSATISFIED = '#44475a';
-  const DESC_SATISFIED = '#2ab383';
-  const CHECK_BG = '#0c0d11';
+  // Colors (neutral grayscale + emerald green)
+  const SATISFIED_COLOR = '#22c55e';
+  const UNSATISFIED_COLOR = '#525252';
+  const UNSATISFIED_TEXT = '#737373';
+  const DESC_UNSATISFIED = '#525252';
+  const DESC_SATISFIED = '#16a34a';
+  const CHECK_BG = 'var(--bg-main)';
 
   const renderRow = (
     y: number,
@@ -174,7 +174,7 @@ export function GhostOverlay({
       <text
         x={GHOST_X}
         y={yOffset}
-        fill="#f59e0b"
+        fill="#22c55e"
         fontSize={10}
         fontWeight="bold"
         fontFamily={FONT}

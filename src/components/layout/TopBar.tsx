@@ -5,6 +5,7 @@ import { useState } from 'react';
 import type { RepoState } from '@/engine/types';
 import type { Scenario } from '@/levels/schema';
 import { TIER_TO_DIFFICULTY, DIFFICULTY_LABELS } from '@/levels/schema';
+import { useTheme } from '@/hooks/useTheme';
 
 interface TopBarProps {
   state: RepoState;
@@ -17,10 +18,10 @@ interface TopBarProps {
 }
 
 const DIFFICULTY_BADGE_COLORS: Record<string, string> = {
-  easy: 'bg-green-600/60 text-green-200',
-  medium: 'bg-blue-600/60 text-blue-200',
-  hard: 'bg-orange-600/60 text-orange-200',
-  pro: 'bg-red-600/60 text-red-200',
+  easy: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30',
+  medium: 'bg-yellow-500/15 text-yellow-700 dark:text-yellow-400 border border-yellow-500/30',
+  hard: 'bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/30',
+  pro: 'bg-red-500/15 text-red-700 dark:text-red-400 border border-red-500/30',
 };
 
 export function TopBar({
@@ -33,6 +34,7 @@ export function TopBar({
   onShowSelector,
 }: TopBarProps) {
   const [showHints, setShowHints] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   const branchDisplay =
     state.head.type === 'branch'
@@ -56,18 +58,14 @@ export function TopBar({
         : 'text-red-400'
       : 'text-term-400';
 
-  // Glow effect when at/under par
-  const moveCountGlow =
-    commandCount > 0 && !isOverPar ? 'text-glow-sm' : '';
-
   return (
     <>
-      <div className="flex items-center justify-between px-4 py-2 bg-panel-900/90 backdrop-blur-sm border-b border-accent-400/20">
+      <div className="flex items-center justify-between px-4 py-2 bg-panel-900 border-b border-panel-700">
         {/* Left: levels button + branch indicator + move counter */}
         <div className="flex items-center gap-3">
           <button
             onClick={onShowSelector}
-            className="text-sm font-mono px-2 py-0.5 rounded text-panel-400 hover:text-accent-400 hover:bg-panel-750 transition-colors border border-panel-600 hover:border-accent-500/40"
+            className="text-sm font-mono px-2 py-0.5 rounded text-panel-400 hover:text-panel-100 hover:bg-panel-750 transition-colors border border-panel-700"
             title="Back to level list"
           >
             &#x2190; Levels
@@ -75,7 +73,7 @@ export function TopBar({
           <span className="text-accent-400 font-mono text-sm">
             &#x23FA; {branchDisplay}
           </span>
-          <span className={`font-mono text-xs ${moveCountColor} ${moveCountGlow}`}>
+          <span className={`font-mono text-xs ${moveCountColor}`}>
             {commandCount}/{scenario.par} moves
           </span>
         </div>
@@ -87,7 +85,7 @@ export function TopBar({
           >
             {difficultyLabel}
           </span>
-          <span className="text-accent-300 font-bold tracking-wide text-glow-sm">
+          <span className="text-panel-100 font-bold tracking-wide">
             &#x2736; {scenario.title}
           </span>
           <span className="text-xs text-panel-500 font-mono">
@@ -95,7 +93,7 @@ export function TopBar({
           </span>
         </div>
 
-        {/* Right: undo, retry, hints */}
+        {/* Right: undo, retry, hints, theme */}
         <div className="flex items-center gap-2">
           <button
             onClick={onUndo}
@@ -124,15 +122,22 @@ export function TopBar({
               {showHints ? 'hide hints' : '\u273D hints'}
             </button>
           )}
+          <button
+            onClick={toggleTheme}
+            className="text-xs font-mono px-2 py-0.5 rounded text-panel-400 hover:text-panel-100 hover:bg-panel-750 transition-colors border border-panel-700"
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            {theme === 'dark' ? 'Light' : 'Dark'}
+          </button>
         </div>
       </div>
 
       {/* Hints dropdown */}
       {showHints && scenario.hints && (
-        <div className="bg-panel-900 border-b border-accent-400/10 px-4 py-2">
+        <div className="bg-panel-900 border-b border-panel-700 px-4 py-2">
           <ol className="list-decimal list-inside space-y-1">
             {scenario.hints.map((hint, i) => (
-              <li key={i} className="text-xs text-accent-300/80 font-mono">
+              <li key={i} className="text-xs text-panel-400 font-mono">
                 {hint}
               </li>
             ))}

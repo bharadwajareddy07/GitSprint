@@ -2,57 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-main: #FAFAFA;
+  --bg-secondary: #FFFFFF;
+  --bg-elevated: #F5F5F5;
+  --bg-hover: #EEEEEE;
+  --border-subtle: #E5E5E5;
+  --border-strong: #D4D4D4;
+  --text-primary: #171717;
+  --text-secondary: #737373;
+  --text-muted: #A3A3A3;
+  --accent-primary: #16A34A;
+  --accent-hover: #15803D;
+  --status-success: #16A34A;
+  --status-warning: #CA8A04;
+  --status-error: #DC2626;
+}
+
+.dark {
+  --bg-main: #101010;
+  --bg-secondary: #171717;
+  --bg-elevated: #202020;
+  --bg-hover: #282828;
+  --border-subtle: #303030;
+  --border-strong: #404040;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A3A3A3;
+  --text-muted: #737373;
+  --accent-primary: #22C55E;
+  --accent-hover: #16A34A;
+  --status-success: #22C55E;
+  --status-warning: #EAB308;
+  --status-error: #EF4444;
+}
+
 @layer base {
-  /* Set the warm dark base on the html/body */
   html, body {
-    @apply bg-panel-950 text-gray-100 font-mono antialiased;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    @apply font-mono antialiased;
   }
 
-  /* Scrollbar styling for the warm sci-fi look */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-panel-950;
+    background-color: var(--bg-main);
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-panel-600 rounded-full;
+    background-color: var(--border-subtle);
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-panel-500;
+    background-color: var(--border-strong);
   }
 }
 
 @layer utilities {
-  /* Subtle amber text glow for important labels */
-  .text-glow {
-    text-shadow: 0 0 8px rgba(245, 158, 11, 0.4), 0 0 16px rgba(245, 158, 11, 0.15);
-  }
-
-  .text-glow-sm {
-    text-shadow: 0 0 4px rgba(245, 158, 11, 0.3);
-  }
-
-  /* Very subtle scanline overlay texture */
-  .scanline {
-    background-image: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0, 0, 0, 0.03) 2px,
-      rgba(0, 0, 0, 0.03) 4px
-    );
-    pointer-events: none;
-  }
-
   /* Terminal block cursor */
   .cursor-block::after {
     content: '';
     display: inline-block;
     width: 0.55em;
     height: 1.15em;
-    background-color: rgba(245, 158, 11, 0.7);
+    background-color: var(--accent-primary);
     margin-left: 1px;
     vertical-align: text-bottom;
     animation: cursor-blink 1.2s ease-in-out infinite;
@@ -61,15 +75,5 @@
   @keyframes cursor-blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
-  }
-
-  /* Amber border accent line */
-  .border-accent-glow {
-    border-image: linear-gradient(
-      90deg,
-      rgba(245, 158, 11, 0) 0%,
-      rgba(245, 158, 11, 0.3) 50%,
-      rgba(245, 158, 11, 0) 100%
-    ) 1;
   }
 }
