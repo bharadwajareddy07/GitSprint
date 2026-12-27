@@ -34,6 +34,7 @@ const NAV_ITEMS: NavItem[] = [
 
 const PAGE_TITLES: Record<AppPage, string> = {
   overview: 'Overview',
+  learn: 'Learn Git',
   'learning-path': 'Learning Path',
   missions: 'Missions',
   playground: 'Git Playground',

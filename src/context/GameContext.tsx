@@ -28,6 +28,7 @@ export type SavedProgress = Record<string, LevelProgress>;
 
 export type AppPage =
   | 'overview'
+  | 'learn'
   | 'learning-path'
   | 'missions'
   | 'playground'

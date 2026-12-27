@@ -7,6 +7,7 @@ import { useLevel } from '@/hooks/useLevel';
 import { AppShell } from '@/components/layout/AppShell';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { OverviewPage } from '@/pages/Overview/OverviewPage';
+import { LearnPage } from '@/pages/Learn/LearnPage';
 import { LearningPathPage } from '@/pages/LearningPath/LearningPathPage';
 import { MissionsPage } from '@/pages/Missions/MissionsPage';
 import { PlaygroundPage } from '@/pages/Playground/PlaygroundPage';
@@ -23,6 +24,7 @@ function GameRouter() {
   return (
     <AppShell>
       {activePage === 'overview' && <OverviewPage />}
+      {activePage === 'learn' && <LearnPage />}
       {activePage === 'learning-path' && <LearningPathPage />}
       {activePage === 'missions' && <MissionsPage />}
       {activePage === 'playground' && <PlaygroundPage />}

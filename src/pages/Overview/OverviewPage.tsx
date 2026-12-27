@@ -7,6 +7,7 @@ import {
   Terminal,
   GitBranch,
   FlaskConical,
+  BookOpen,
 } from 'lucide-react';
 
 import { useGame } from '@/context/GameContext';
@@ -120,7 +121,14 @@ export function OverviewPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => setActivePage('learn')}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium bg-panel-800 hover:bg-panel-750 text-panel-100 border border-panel-700 transition-colors"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-accent-500" />
+                Learn
+              </button>
               <button
                 onClick={() => setActivePage('playground')}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium bg-panel-800 hover:bg-panel-750 text-panel-100 border border-panel-700 transition-colors"
