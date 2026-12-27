@@ -86,7 +86,7 @@ const DEFAULT_STATS: UserStats = {
 };
 
 const DEFAULT_PREFERENCES: UserPreferences = {
-  showHintsByDefault: false,
+  showHintsByDefault: true,
   compactGraph: false,
 };
 

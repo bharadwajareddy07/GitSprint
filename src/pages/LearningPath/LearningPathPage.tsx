@@ -67,9 +67,6 @@ export function LearningPathPage() {
                         {DIFFICULTY_LABELS[mod.difficulty]}
                       </span>
                     </div>
-                    <p className="text-xs text-panel-400 mt-1.5 leading-relaxed">
-                      {mod.summary}
-                    </p>
                   </div>
                 </div>
 
