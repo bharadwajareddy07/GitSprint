@@ -12,6 +12,16 @@ In **GitSprint**, each level drops you into a realistic engineering scenario:
 - Resolve merge conflicts visually with the **Conflict Picker** and interactively reorder/squash commits with the **Rebase Picker**.
 - Beat the **par command count** to earn up to 3 stars per level.
 
+## How to Play
+
+1. **Pick a Level** — Choose any level from the 4 difficulty tiers (`tier1`–`tier4`), starting from basic commits and branching up to rebasing and merge conflict resolution.
+2. **Read the Briefing** — Check the **Slack** panel to see what your coworkers need and watch for follow-up hints as you work.
+3. **Inspect the Target State** — Look at the **Git Graph** panel: solid nodes show your current repository state, and the ghost overlay shows the target branch and commit structure you need to reach.
+4. **Check Your Files** — Use the **Working Tree** panel to see modified, untracked, staged, or conflicted files.
+5. **Run Git Commands** — Type real Git commands in the **Terminal** (for example, `git status`, `git add .`, `git commit -m "..."`, `git checkout -b ...`, `git merge ...`, `git rebase ...`).
+6. **Resolve Conflicts or Rebase Steps** — When a merge conflict or interactive rebase occurs, use the **Conflict Picker** or **Rebase Picker** to choose which changes or commits to keep.
+7. **Match the Target & Beat Par** — Once your repository matches the target state, the level completes and awards **1–3 stars** based on how close your command count is to **par**. You can **Undo** a step or **Retry** a level anytime to improve your score.
+
 ## Features
 
 - **Pure TypeScript Git Engine** — runs entirely in the browser with zero backend calls. Supports:
