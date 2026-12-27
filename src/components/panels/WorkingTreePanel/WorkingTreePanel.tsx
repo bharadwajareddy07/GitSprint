@@ -1,5 +1,8 @@
 // components/panels/WorkingTreePanel/WorkingTreePanel.tsx — File status panel
 
+import { useState } from 'react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
+
 import type { RepoState } from '@/engine/types';
 import { FileEntry } from './FileEntry';
 
@@ -37,19 +40,35 @@ export function WorkingTreePanel({ state }: WorkingTreePanelProps) {
   deleted.sort();
   conflicted.sort();
 
-  const isEmpty =
-    staged.length === 0 &&
-    modified.length === 0 &&
-    untracked.length === 0 &&
-    deleted.length === 0 &&
-    conflicted.length === 0;
+  const [collapsed, setCollapsed] = useState(false);
+
+  const totalFiles =
+    staged.length +
+    modified.length +
+    untracked.length +
+    deleted.length +
+    conflicted.length;
+
+  const isEmpty = totalFiles === 0;
 
   return (
-    <div className="w-full md:w-56 max-h-48 md:max-h-none bg-panel-900 border-b md:border-b-0 md:border-r border-panel-700 overflow-y-auto flex flex-col text-sm flex-shrink-0">
-      <div className="px-3 py-2 border-b border-panel-700 font-semibold text-panel-400 uppercase tracking-wider text-xs">
-        Working Tree
-      </div>
+    <div className="w-full md:w-56 md:max-h-none bg-panel-900 border-b md:border-b-0 md:border-r border-panel-700 overflow-y-auto flex flex-col text-sm flex-shrink-0">
+      <button
+        type="button"
+        onClick={() => setCollapsed((c) => !c)}
+        className="px-3 py-2 border-b border-panel-700 font-semibold text-panel-400 uppercase tracking-wider text-xs flex items-center justify-between text-left"
+      >
+        <span>Working Tree ({totalFiles})</span>
+        <span className="md:hidden">
+          {collapsed ? (
+            <ChevronRight className="w-3.5 h-3.5" />
+          ) : (
+            <ChevronDown className="w-3.5 h-3.5" />
+          )}
+        </span>
+      </button>
 
+      <div className={`${collapsed ? 'hidden md:block' : 'block'}`}>
       {isEmpty && (
         <div className="px-3 py-4 text-panel-500 text-xs italic">
           Clean working tree
@@ -95,6 +114,7 @@ export function WorkingTreePanel({ state }: WorkingTreePanelProps) {
           ))}
         </Section>
       )}
+      </div>
     </div>
   );
 }

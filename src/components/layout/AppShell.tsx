@@ -101,9 +101,9 @@ export function AppShell({ children }: AppShellProps) {
   };
 
   return (
-    <div className="min-h-screen bg-panel-950 text-panel-100 flex">
-      {/* Desktop Sidebar */}
-      <aside className="hidden md:flex md:w-56 md:flex-col md:fixed md:inset-y-0 bg-panel-900 border-r border-panel-700 z-30">
+    <div className="min-h-screen bg-panel-950 text-panel-100 flex overflow-x-hidden">
+      {/* Desktop Sidebar (1024px+) */}
+      <aside className="hidden lg:flex lg:w-56 lg:flex-col lg:fixed lg:inset-y-0 bg-panel-900 border-r border-panel-700 z-30">
         {/* Brand */}
         <div className="h-14 px-4 flex items-center gap-2.5 border-b border-panel-700">
           <GitSprintLogo />
@@ -159,9 +159,9 @@ export function AppShell({ children }: AppShellProps) {
         </div>
       </aside>
 
-      {/* Mobile slide-over drawer */}
+      {/* Mobile & Tablet slide-over drawer (<1024px) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
+        <div className="fixed inset-0 z-50 lg:hidden">
           <div
             className="fixed inset-0 bg-black/60"
             onClick={() => setMobileMenuOpen(false)}
@@ -210,18 +210,18 @@ export function AppShell({ children }: AppShellProps) {
       )}
 
       {/* Main Content Column */}
-      <div className="flex-1 md:pl-56 flex flex-col min-w-0">
+      <div className="flex-1 lg:pl-56 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="h-14 bg-panel-900 border-b border-panel-700 px-4 md:px-6 flex items-center justify-between sticky top-0 z-20">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="h-14 bg-panel-900 border-b border-panel-700 px-3 sm:px-4 md:px-6 flex items-center justify-between sticky top-0 z-20">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden p-1.5 rounded-md text-panel-400 hover:text-panel-100 hover:bg-panel-800 border border-panel-700"
+              className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md text-panel-400 hover:text-panel-100 hover:bg-panel-800 border border-panel-700"
               aria-label="Open navigation menu"
             >
               <Menu className="w-4 h-4" />
             </button>
-            <div className="md:hidden flex items-center gap-2">
+            <div className="lg:hidden flex items-center gap-2">
               <GitSprintLogo />
             </div>
             <h1 className="text-sm font-semibold text-panel-100 truncate">
@@ -242,7 +242,7 @@ export function AppShell({ children }: AppShellProps) {
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-md text-panel-400 hover:text-panel-100 hover:bg-panel-800 border border-panel-700 transition-colors"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md text-panel-400 hover:text-panel-100 hover:bg-panel-800 border border-panel-700 transition-colors"
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
               title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
             >
@@ -256,7 +256,7 @@ export function AppShell({ children }: AppShellProps) {
             {/* Quick settings */}
             <button
               onClick={() => handleNavigate('settings')}
-              className={`p-2 rounded-md border transition-colors ${
+              className={`min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md border transition-colors ${
                 activePage === 'settings'
                   ? 'bg-panel-800 text-accent-500 border-panel-600'
                   : 'text-panel-400 hover:text-panel-100 hover:bg-panel-800 border-panel-700'
@@ -270,7 +270,38 @@ export function AppShell({ children }: AppShellProps) {
         </header>
 
         {/* Page body */}
-        <main className="flex-1 min-w-0">{children}</main>
+        <main className="flex-1 min-w-0 pb-16 md:pb-0">{children}</main>
+
+        {/* Mobile bottom navigation bar (<768px) */}
+        <nav
+          className="md:hidden fixed bottom-0 inset-x-0 bg-panel-900 border-t border-panel-700 z-30 grid grid-cols-5"
+          aria-label="Mobile navigation"
+        >
+          {(
+            [
+              { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+              { id: 'learning-path', label: 'Path', icon: GitBranch },
+              { id: 'missions', label: 'Missions', icon: Terminal },
+              { id: 'playground', label: 'Sandbox', icon: FlaskConical },
+              { id: 'achievements', label: 'Awards', icon: Award },
+            ] as const
+          ).map((item) => {
+            const Icon = item.icon;
+            const isActive = activePage === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleNavigate(item.id)}
+                className={`min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors ${
+                  isActive ? 'text-accent-500' : 'text-panel-400'
+                }`}
+              >
+                <Icon className="w-4 h-4" strokeWidth={1.75} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );

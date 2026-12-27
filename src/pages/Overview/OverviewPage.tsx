@@ -54,16 +54,12 @@ export function OverviewPage() {
         {/* Welcome */}
         <section className="lg:col-span-1 bg-panel-900 border border-panel-700 rounded-lg p-5 flex flex-col justify-between">
           <div>
-            <div className="text-xs font-medium text-panel-500 uppercase tracking-wider">
-              Developer Workspace
-            </div>
             <h2 className="text-lg font-semibold text-panel-100 mt-1">
-              Welcome back to GitSprint
+              Welcome to GitSprint
             </h2>
             <p className="text-sm text-panel-400 mt-1.5 leading-relaxed">
               Practice real Git workflows in an interactive repository
-              environment—commits, branches, merges, rebases, and conflict
-              resolution.
+              environment.
             </p>
           </div>
           <div className="mt-5 pt-4 border-t border-panel-700 flex items-center justify-between text-xs">
@@ -117,7 +113,7 @@ export function OverviewPage() {
                     width: `${Math.round(
                       (currentModuleCompleted /
                         Math.max(1, currentModule.missionIds.length)) *
-                        100,
+                      100,
                     )}%`,
                   }}
                 />

@@ -62,33 +62,33 @@ export function TopBar({
 
   return (
     <>
-      <div className="flex items-center justify-between px-4 py-2 bg-panel-900 border-b border-panel-700">
-        {/* Left: levels button + branch indicator + move counter */}
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2 bg-panel-900 border-b border-panel-700">
+        {/* Left: missions button + branch indicator + move counter */}
+        <div className="flex items-center gap-2 min-w-0">
           <button
             onClick={onShowSelector}
-            className="text-sm font-mono px-2 py-0.5 rounded text-panel-400 hover:text-panel-100 hover:bg-panel-750 transition-colors border border-panel-700"
-            title="Back to level list"
+            className="text-xs font-mono px-2.5 min-h-[36px] sm:min-h-[30px] rounded text-panel-400 hover:text-panel-100 hover:bg-panel-750 transition-colors border border-panel-700 flex-shrink-0"
+            title="Back to missions"
           >
-            &#x2190; Levels
+            &larr; <span className="hidden sm:inline">Missions</span>
           </button>
-          <span className="text-accent-400 font-mono text-sm">
-            &#x23FA; {branchDisplay}
+          <span className="text-accent-400 font-mono text-xs sm:text-sm truncate">
+            {branchDisplay}
           </span>
-          <span className={`font-mono text-xs ${moveCountColor}`}>
-            {commandCount}/{scenario.par} moves
+          <span className={`font-mono text-xs flex-shrink-0 ${moveCountColor}`}>
+            {commandCount}/{scenario.par}
           </span>
         </div>
 
         {/* Center: difficulty badge + level title + par */}
-        <div className="flex items-center gap-2">
+        <div className="hidden md:flex items-center gap-2 min-w-0">
           <span
             className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${badgeColor}`}
           >
             {difficultyLabel}
           </span>
-          <span className="text-panel-100 font-bold tracking-wide">
-            &#x2736; {scenario.title}
+          <span className="text-panel-100 text-sm font-semibold tracking-wide truncate">
+            {scenario.title}
           </span>
           <span className="text-xs text-panel-500 font-mono">
             par {scenario.par}
@@ -96,11 +96,11 @@ export function TopBar({
         </div>
 
         {/* Right: undo, retry, hints, theme */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
           <button
             onClick={onUndo}
             disabled={!canUndo}
-            className={`text-sm font-mono px-2 py-0.5 rounded transition-colors ${
+            className={`text-xs font-mono px-2 min-h-[36px] sm:min-h-[30px] rounded transition-colors ${
               canUndo
                 ? 'text-panel-400 hover:text-accent-400 hover:bg-panel-750'
                 : 'text-panel-600 cursor-not-allowed'
@@ -111,7 +111,7 @@ export function TopBar({
           </button>
           <button
             onClick={onRetry}
-            className="text-sm font-mono px-2 py-0.5 rounded text-panel-400 hover:text-accent-400 hover:bg-panel-750 transition-colors"
+            className="text-xs font-mono px-2 min-h-[36px] sm:min-h-[30px] rounded text-panel-400 hover:text-accent-400 hover:bg-panel-750 transition-colors"
             title="Restart level"
           >
             retry
@@ -119,14 +119,14 @@ export function TopBar({
           {scenario.hints && scenario.hints.length > 0 && (
             <button
               onClick={() => setShowHints(!showHints)}
-              className="text-sm text-panel-400 hover:text-accent-400 transition-colors font-mono"
+              className="text-xs px-2 min-h-[36px] sm:min-h-[30px] rounded text-panel-400 hover:text-accent-400 transition-colors font-mono"
             >
-              {showHints ? 'hide hints' : '\u273D hints'}
+              {showHints ? 'hide hints' : 'hints'}
             </button>
           )}
           <button
             onClick={toggleTheme}
-            className="text-xs font-mono px-2 py-0.5 rounded text-panel-400 hover:text-panel-100 hover:bg-panel-750 transition-colors border border-panel-700"
+            className="text-xs font-mono px-2 min-h-[36px] sm:min-h-[30px] rounded text-panel-400 hover:text-panel-100 hover:bg-panel-750 transition-colors border border-panel-700"
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
           >
             {theme === 'dark' ? 'Light' : 'Dark'}

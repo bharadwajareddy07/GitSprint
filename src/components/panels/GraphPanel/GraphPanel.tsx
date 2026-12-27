@@ -276,9 +276,23 @@ export function GraphPanel({ state, targetState, startingState, executedCommands
   const textStartX = nodes.length > 0 ? nodes[0]!.textX : 48;
   const svgWidth = Math.max(500, textStartX + 420);
 
+  const branchCount = Object.keys(state.branches).length;
+  const commitCount = Object.keys(state.commits).length;
+  const headLabel =
+    state.head.type === 'branch'
+      ? state.head.name
+      : state.head.hash.slice(0, 7);
+
   return (
-    <div className="flex-1 overflow-auto bg-panel-950 p-2">
-      <svg width={svgWidth} height={svgHeight} className="transition-all duration-300">
+    <div className="flex-1 min-w-0 flex flex-col bg-panel-950 overflow-hidden">
+      <div className="px-3 py-1.5 bg-panel-900 border-b border-panel-700 flex items-center justify-between text-[11px] text-panel-400 flex-shrink-0">
+        <span className="font-medium text-panel-100">Commit Graph</span>
+        <span className="font-mono">
+          {commitCount} commits · {branchCount} branches · HEAD: {headLabel}
+        </span>
+      </div>
+      <div className="flex-1 overflow-auto p-2">
+        <svg width={svgWidth} height={svgHeight} className="transition-all duration-300">
 
         {/* Edges: draw lines from each commit to its parents */}
         {nodes.map((node) =>
@@ -351,6 +365,7 @@ export function GraphPanel({ state, targetState, startingState, executedCommands
           />
         )}
       </svg>
+      </div>
     </div>
   );
 }

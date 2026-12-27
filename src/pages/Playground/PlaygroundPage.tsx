@@ -91,9 +91,9 @@ export function PlaygroundPage() {
   }, [reset]);
 
   return (
-    <div className="h-[calc(100vh-3.5rem)] flex flex-col bg-panel-950 text-panel-100">
+    <div className="min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] flex flex-col bg-panel-950 text-panel-100">
       {/* Playground toolbar */}
-      <div className="px-4 py-2.5 bg-panel-900 border-b border-panel-700 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-3 sm:px-4 py-2.5 bg-panel-900 border-b border-panel-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <form
           onSubmit={handleCreateOrModifyFile}
           className="flex flex-wrap items-center gap-2"
@@ -104,7 +104,7 @@ export function PlaygroundPage() {
             onChange={(e) => setFilename(e.target.value)}
             placeholder="filename.ts"
             aria-label="File name"
-            className="px-2.5 py-1 rounded-md text-xs font-mono bg-panel-800 border border-panel-700 text-panel-100 placeholder-panel-500 w-36 focus:outline-none focus:border-accent-500"
+            className="px-2.5 min-h-[38px] rounded-md text-xs font-mono bg-panel-800 border border-panel-700 text-panel-100 placeholder-panel-500 w-full sm:w-36 focus:outline-none focus:border-accent-500"
           />
           <input
             type="text"
@@ -112,11 +112,11 @@ export function PlaygroundPage() {
             onChange={(e) => setFileContent(e.target.value)}
             placeholder="file contents..."
             aria-label="File contents"
-            className="px-2.5 py-1 rounded-md text-xs font-mono bg-panel-800 border border-panel-700 text-panel-100 placeholder-panel-500 w-48 sm:w-64 focus:outline-none focus:border-accent-500"
+            className="px-2.5 min-h-[38px] rounded-md text-xs font-mono bg-panel-800 border border-panel-700 text-panel-100 placeholder-panel-500 w-full sm:w-56 focus:outline-none focus:border-accent-500"
           />
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium bg-accent-500 hover:bg-accent-600 text-white transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[38px] rounded-md text-xs font-medium bg-accent-500 hover:bg-accent-600 text-white transition-colors"
           >
             <FilePlus2 className="w-3.5 h-3.5" />
             Write File
@@ -125,7 +125,7 @@ export function PlaygroundPage() {
 
         <button
           onClick={handleReset}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium bg-panel-800 hover:bg-panel-750 border border-panel-700 text-panel-400 hover:text-panel-100 transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[38px] rounded-md text-xs font-medium bg-panel-800 hover:bg-panel-750 border border-panel-700 text-panel-400 hover:text-panel-100 transition-colors self-start sm:self-auto"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Reset Sandbox
@@ -133,7 +133,7 @@ export function PlaygroundPage() {
       </div>
 
       {/* Repo visualization */}
-      <div className="flex flex-1 min-h-0 flex-col md:flex-row">
+      <div className="flex flex-1 min-h-[260px] flex-col md:flex-row">
         <WorkingTreePanel state={state} />
         <GraphPanel
           state={state}
