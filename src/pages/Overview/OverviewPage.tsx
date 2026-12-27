@@ -55,20 +55,16 @@ export function OverviewPage() {
         {/* Welcome */}
         <section className="lg:col-span-1 bg-panel-900 border border-panel-700 rounded-lg p-5 flex flex-col justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-panel-100 mt-1">
+            <h2 className="text-lg font-semibold text-panel-100">
               Welcome to GitSprint
             </h2>
-            <p className="text-sm text-panel-400 mt-1.5 leading-relaxed">
-              Practice real Git workflows in an interactive repository
-              environment.
+            <p className="text-sm text-panel-400 mt-1">
+              Master Git. Commit to progress.
             </p>
           </div>
           <div className="mt-5 pt-4 border-t border-panel-700 flex items-center justify-between text-xs">
-            <span className="text-panel-400">
-              Current Rank:{' '}
-              <span className="text-panel-100 font-semibold">
-                Level {userLevel}
-              </span>
+            <span className="text-panel-100 font-semibold">
+              Level {userLevel}
             </span>
             <span className="font-mono text-accent-500 font-medium">
               {xpIntoLevel}/{xpForNextLevel} XP
@@ -80,14 +76,10 @@ export function OverviewPage() {
         <section className="lg:col-span-2 bg-panel-900 border border-panel-700 rounded-lg p-5 flex flex-col justify-between">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 text-xs text-panel-500">
-                <span>Continue Learning</span>
-                <span>·</span>
-                <span className="text-panel-400 font-medium">
-                  Module {currentModule.order}: {currentModule.title}
-                </span>
+              <div className="text-xs text-panel-400 font-medium">
+                Module {currentModule.order} · {currentModule.title}
               </div>
-              <h3 className="text-base font-semibold text-panel-100 mt-1.5">
+              <h3 className="text-base font-semibold text-panel-100 mt-1">
                 {nextMission.title}
               </h3>
               <p className="text-sm text-panel-400 mt-1 max-w-xl">
@@ -134,14 +126,14 @@ export function OverviewPage() {
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium bg-panel-800 hover:bg-panel-750 text-panel-100 border border-panel-700 transition-colors"
               >
                 <FlaskConical className="w-3.5 h-3.5 text-panel-400" />
-                Open Playground
+                Playground
               </button>
               <button
                 onClick={() => switchLevel(nextMission)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold bg-accent-500 hover:bg-accent-600 text-white transition-colors"
               >
                 <span>
-                  {completedCount === totalCount ? 'Replay Mission' : 'Continue Mission'}
+                  {completedCount === totalCount ? 'Replay' : 'Continue'}
                 </span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -250,12 +242,9 @@ export function OverviewPage() {
           </div>
 
           {recentActivity.length === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center py-8 text-center">
-              <p className="text-sm text-panel-400">
-                No completed missions or achievements yet.
-              </p>
-              <p className="text-xs text-panel-500 mt-1">
-                Start your first mission to record progress.
+            <div className="flex-1 flex items-center justify-center py-8 text-center">
+              <p className="text-xs text-panel-500">
+                No activity yet.
               </p>
             </div>
           ) : (

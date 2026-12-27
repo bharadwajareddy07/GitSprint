@@ -18,11 +18,10 @@ export function LearningPathPage() {
     <div className="max-w-4xl mx-auto px-4 md:px-6 py-6 space-y-6">
       <div>
         <h2 className="text-lg font-semibold text-panel-100">
-          Structured Curriculum
+          Learning Path
         </h2>
-        <p className="text-sm text-panel-400 mt-1">
-          Progress through 10 practical modules—from repository basics and
-          branching to conflict resolution and interactive rebasing.
+        <p className="text-xs text-panel-400 mt-1">
+          10 modules from basics to advanced Git.
         </p>
       </div>
 

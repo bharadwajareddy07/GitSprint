@@ -31,7 +31,7 @@ export function SettingsPage() {
       <div>
         <h2 className="text-lg font-semibold text-panel-100">Settings</h2>
         <p className="text-xs text-panel-400 mt-1">
-          Manage appearance, learning preferences, and local browser storage.
+          Appearance, preferences, and local storage.
         </p>
       </div>
 
@@ -42,8 +42,7 @@ export function SettingsPage() {
           <div>
             <div className="text-xs font-medium text-panel-100">Theme</div>
             <div className="text-xs text-panel-400 mt-0.5">
-              Choose between Dark and Light mode. Saved automatically in your
-              browser.
+              Switch between Dark and Light mode.
             </div>
           </div>
           <button
@@ -74,10 +73,10 @@ export function SettingsPage() {
         <label className="flex items-center justify-between gap-4 cursor-pointer">
           <div>
             <div className="text-xs font-medium text-panel-100">
-              Show mission hints automatically
+              Show hints automatically
             </div>
             <div className="text-xs text-panel-400 mt-0.5">
-              Expand the hints drawer by default when entering a mission.
+              Expand hints by default in missions.
             </div>
           </div>
           <input
@@ -96,7 +95,7 @@ export function SettingsPage() {
         <h3 className="text-sm font-semibold text-panel-100">
           Progress &amp; Storage
         </h3>
-        <div className="grid grid-cols-3 gap-3 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div className="bg-panel-800 border border-panel-700 rounded-md p-3">
             <div className="text-panel-500">Missions Solved</div>
             <div className="font-mono text-sm font-semibold text-panel-100 mt-1">
@@ -120,11 +119,10 @@ export function SettingsPage() {
         <div className="pt-3 border-t border-panel-700 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="text-xs font-medium text-panel-100">
-              Reset all progress
+              Reset progress
             </div>
             <div className="text-xs text-panel-400 mt-0.5">
-              Permanently clear completed missions, XP, and achievements from
-              localStorage.
+              Clear missions, XP, and achievements.
             </div>
           </div>
 
@@ -163,9 +161,7 @@ export function SettingsPage() {
       <section className="bg-panel-900 border border-panel-700 rounded-lg p-5">
         <h3 className="text-sm font-semibold text-panel-100">About GitSprint</h3>
         <p className="text-xs text-panel-400 mt-1.5 leading-relaxed">
-          GitSprint runs a pure TypeScript Git simulation engine directly in
-          your browser with zero backend dependencies. All progress is stored
-          locally in <code className="font-mono text-panel-100">localStorage</code>.
+          Runs 100% in your browser. Progress is stored locally.
         </p>
       </section>
     </div>

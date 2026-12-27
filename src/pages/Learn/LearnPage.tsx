@@ -46,7 +46,7 @@ export function LearnPage() {
           className="inline-flex items-center gap-1.5 text-xs font-medium text-panel-400 hover:text-panel-100 transition-colors min-h-[36px]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          Back to {selectedCategory.title}
+          {selectedCategory.title}
         </button>
 
         <article className="bg-panel-900 border border-panel-700 rounded-lg p-5 md:p-6 space-y-6">
@@ -73,7 +73,7 @@ export function LearnPage() {
             </p>
             <div className="bg-panel-800 border border-panel-700 rounded-md p-3.5">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-accent-500 mb-1">
-                When to use it
+                Purpose
               </div>
               <p className="text-xs text-panel-400 leading-relaxed">
                 {selectedLesson.purpose}
@@ -137,7 +137,7 @@ export function LearnPage() {
           className="inline-flex items-center gap-1.5 text-xs font-medium text-panel-400 hover:text-panel-100 transition-colors min-h-[36px]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          All Command Categories
+          Categories
         </button>
 
         <div className="flex items-start gap-3">
@@ -187,8 +187,7 @@ export function LearnPage() {
             <h2 className="text-lg font-semibold text-panel-100">Learn Git</h2>
           </div>
           <p className="text-xs text-panel-400 mt-1">
-            Select a category to explore dedicated lessons with descriptions,
-            syntax, and parameters for every command.
+            Choose a category to explore Git commands.
           </p>
         </div>
 
@@ -197,7 +196,7 @@ export function LearnPage() {
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-panel-900 hover:bg-panel-800 border border-panel-700 text-panel-400 hover:text-panel-100 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          Back to Overview
+          Back
         </button>
       </div>
 

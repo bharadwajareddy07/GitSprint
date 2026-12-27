@@ -36,7 +36,7 @@ export function MissionsPage() {
         <div>
           <h2 className="text-lg font-semibold text-panel-100">Missions</h2>
           <p className="text-xs text-panel-400 mt-0.5">
-            {completedCount} of {allLevels.length} missions completed
+            {completedCount}/{allLevels.length} completed
           </p>
         </div>
 

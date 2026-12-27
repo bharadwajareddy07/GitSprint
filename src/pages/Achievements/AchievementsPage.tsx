@@ -17,7 +17,7 @@ export function AchievementsPage() {
             Achievements
           </h2>
           <p className="text-xs text-panel-400 mt-1">
-            Earned automatically from verified commands and mission completions.
+            Unlocked through real commands and missions.
           </p>
         </div>
 
