@@ -12,10 +12,12 @@ import {
   Moon,
   Menu,
   X,
+  Download,
 } from 'lucide-react';
 
 import { useGame, type AppPage } from '@/context/GameContext';
 import { useTheme } from '@/hooks/useTheme';
+import { usePwaInstall } from '@/hooks/usePwaInstall';
 
 interface NavItem {
   id: AppPage;
@@ -90,6 +92,7 @@ export function AppShell({ children }: AppShellProps) {
     xpForNextLevel,
   } = useGame();
   const { theme, toggleTheme } = useTheme();
+  const { canInstall, installApp } = usePwaInstall();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const completedCount = Object.keys(progress).length;
@@ -230,6 +233,17 @@ export function AppShell({ children }: AppShellProps) {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            {canInstall && (
+              <button
+                onClick={installApp}
+                className="inline-flex items-center gap-1.5 px-2.5 min-h-[36px] rounded-md text-xs font-medium bg-accent-500 hover:bg-accent-600 text-white transition-colors"
+                title="Install GitSprint as an app"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Install</span>
+              </button>
+            )}
+
             {/* Progress pill */}
             <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md bg-panel-800 border border-panel-700 text-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-accent-500" />
