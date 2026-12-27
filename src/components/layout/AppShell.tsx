@@ -195,7 +195,7 @@ export function AppShell({ children }: AppShellProps) {
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md text-panel-400 hover:text-panel-100 hover:bg-panel-800 border border-panel-700"
+              className="hidden md:flex lg:hidden min-w-[40px] min-h-[40px] items-center justify-center rounded-md text-panel-400 hover:text-panel-100 hover:bg-panel-800 border border-panel-700"
               aria-label="Open navigation menu"
             >
               <Menu className="w-4 h-4" />
