@@ -113,29 +113,29 @@ export function OverviewPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid grid-cols-3 sm:flex sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
               <button
                 onClick={() => setActivePage('learn')}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium bg-panel-800 hover:bg-panel-750 text-panel-100 border border-panel-700 transition-colors"
+                className="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 rounded-md text-xs font-medium bg-panel-800 hover:bg-panel-750 text-panel-100 border border-panel-700 transition-colors whitespace-nowrap"
               >
-                <BookOpen className="w-3.5 h-3.5 text-accent-500" />
-                Learn
+                <BookOpen className="w-3.5 h-3.5 text-accent-500 flex-shrink-0" />
+                <span>Learn</span>
               </button>
               <button
                 onClick={() => setActivePage('playground')}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium bg-panel-800 hover:bg-panel-750 text-panel-100 border border-panel-700 transition-colors"
+                className="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 rounded-md text-xs font-medium bg-panel-800 hover:bg-panel-750 text-panel-100 border border-panel-700 transition-colors whitespace-nowrap"
               >
-                <FlaskConical className="w-3.5 h-3.5 text-panel-400" />
-                Playground
+                <FlaskConical className="w-3.5 h-3.5 text-panel-400 flex-shrink-0" />
+                <span>Playground</span>
               </button>
               <button
                 onClick={() => switchLevel(nextMission)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold bg-accent-500 hover:bg-accent-600 text-white transition-colors"
+                className="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 rounded-md text-xs font-semibold bg-accent-500 hover:bg-accent-600 text-white transition-colors whitespace-nowrap"
               >
                 <span>
                   {completedCount === totalCount ? 'Replay' : 'Continue'}
                 </span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
               </button>
             </div>
           </div>
