@@ -46,33 +46,11 @@ const PAGE_TITLES: Record<AppPage, string> = {
 
 function GitSprintLogo() {
   return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="flex-shrink-0"
-      aria-hidden="true"
-    >
-      <rect
-        x="2"
-        y="2"
-        width="20"
-        height="20"
-        rx="5"
-        className="fill-accent-500/15 stroke-accent-500"
-        strokeWidth="1.5"
-      />
-      <circle cx="8.5" cy="8.5" r="2" className="fill-accent-500" />
-      <circle cx="8.5" cy="15.5" r="2" className="fill-panel-100" />
-      <circle cx="15.5" cy="11.5" r="2" className="fill-accent-500" />
-      <path
-        d="M8.5 10.5v3M10.2 9.2l3.6 1.6"
-        className="stroke-accent-500"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
+    <img
+      src="./logo.png"
+      alt="GitSprint"
+      className="w-6 h-6 rounded-md object-contain flex-shrink-0"
+    />
   );
 }
 

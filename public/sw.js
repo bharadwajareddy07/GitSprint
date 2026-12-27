@@ -1,9 +1,9 @@
-const CACHE_NAME = 'gitsprint-pwa-v1';
+const CACHE_NAME = 'gitsprint-pwa-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon.svg',
+  './logo.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
 ];
