@@ -1,8 +1,16 @@
 # GitSprint
 
-**Master Git. Commit to progress.**
+An interactive, browser-based puzzle game for mastering Git. Type real Git commands in a simulated terminal to transform a repository from its starting state into the target state—no backend or local Git installation required.
 
-An interactive, story-driven Git learning platform in the browser. Learn Git and GitHub concepts, practice commands in a simulated repository, experiment in an open sandbox, and solve realistic engineering missions—with zero backend or local Git installation required.
+## Overview
+
+In **GitSprint**, each level drops you into a realistic engineering scenario:
+
+- Read **Slack-style briefings** from fictional coworkers for context and hints.
+- Track repository history in a **live custom SVG commit graph** with a target-state ghost overlay.
+- Inspect staged, unstaged, untracked, and conflicted files in the **Working Tree** panel.
+- Resolve merge conflicts visually with the **Conflict Picker** and interactively reorder/squash commits with the **Rebase Picker**.
+- Beat the **par command count** to earn up to 3 stars per level.
 
 ## How to Play
 
