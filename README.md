@@ -1,35 +1,30 @@
 # GitSprint
 
-An interactive, browser-based puzzle game for mastering Git. Type real Git commands in a simulated terminal to transform a repository from its starting state into the target state—no backend or local Git installation required.
+**Master Git. Commit to progress.**
 
-## Overview
-
-In **GitSprint**, each level drops you into a realistic engineering scenario:
-
-- Read **Slack-style briefings** from fictional coworkers for context and hints.
-- Track repository history in a **live custom SVG commit graph** with a target-state ghost overlay.
-- Inspect staged, unstaged, untracked, and conflicted files in the **Working Tree** panel.
-- Resolve merge conflicts visually with the **Conflict Picker** and interactively reorder/squash commits with the **Rebase Picker**.
-- Beat the **par command count** to earn up to 3 stars per level.
+An interactive, story-driven Git learning platform in the browser. Learn Git and GitHub concepts, practice commands in a simulated repository, experiment in an open sandbox, and solve realistic engineering missions—with zero backend or local Git installation required.
 
 ## How to Play
 
-1. **Pick a Level** — Choose any level from the 4 difficulty tiers (`tier1`–`tier4`), starting from basic commits and branching up to rebasing and merge conflict resolution.
-2. **Read the Briefing** — Check the **Slack** panel to see what your coworkers need and watch for follow-up hints as you work.
-3. **Inspect the Target State** — Look at the **Git Graph** panel: solid nodes show your current repository state, and the ghost overlay shows the target branch and commit structure you need to reach.
-4. **Check Your Files** — Use the **Working Tree** panel to see modified, untracked, staged, or conflicted files.
-5. **Run Git Commands** — Type real Git commands in the **Terminal** (for example, `git status`, `git add .`, `git commit -m "..."`, `git checkout -b ...`, `git merge ...`, `git rebase ...`).
-6. **Resolve Conflicts or Rebase Steps** — When a merge conflict or interactive rebase occurs, use the **Conflict Picker** or **Rebase Picker** to choose which changes or commits to keep.
-7. **Match the Target & Beat Par** — Once your repository matches the target state, the level completes and awards **1–3 stars** based on how close your command count is to **par**. You can **Undo** a step or **Retry** a level anytime to improve your score.
+1. **Explore Learn Mode** — Open **Learn** from the Overview dashboard to start with **Git & GitHub Foundations** (including an interactive **Git vs GitHub** comparison) or browse command lessons across **Basic Commands**, **Branching**, **Remote Operations**, and **Advanced Commands**.
+2. **Follow the Learning Path** — Progress through 10 structured modules from repository basics to interactive rebasing, or jump straight into any mission from **Missions**.
+3. **Read the Briefing** — Check the **Slack** briefing and follow-up hints to understand the scenario.
+4. **Inspect the Repository** — Use the **Working Tree** panel and **Commit Graph** (with target ghost overlay) to see current branches, `HEAD`, staged files, and conflicts.
+5. **Run Git Commands** — Type real Git commands in the **Terminal** (e.g., `git init`, `git status`, `git add .`, `git commit -m "..."`, `git switch -c ...`, `git merge ...`, `git rebase ...`).
+6. **Resolve Conflicts & Rebase Steps** — Use the **Conflict Picker** and **Rebase Picker** when a merge conflict or interactive rebase occurs.
+7. **Beat Par & Unlock Achievements** — Match the target repository state to earn **1–3 stars**, XP, and real activity-based achievements, or experiment freely in the **Git Playground**.
 
 ## Features
 
-- **Pure TypeScript Git Engine** — runs entirely in the browser with zero backend calls. Supports:
-  `add`, `branch`, `checkout`, `cherry-pick`, `commit`, `diff`, `log`, `merge`, `push`, `rebase`, `reflog`, `reset`, `stash`, `status`.
-- **20 Levels Across 4 Difficulty Tiers** — progressing from foundational commits and branching (`tier1`–`tier2`) to rebasing, cherry-picking, stashing, reflog recovery, and conflict resolution (`tier3`–`tier4`).
-- **Interactive SVG Commit Graph** — live branch pointers, `HEAD` state, commit nodes, and ghost target overlay.
-- **Visual Conflict & Rebase Tools** — side-by-side conflict resolution and interactive rebase editor.
-- **Local Progress Persistence** — level completion, best star ratings, and best command counts are saved in `localStorage`.
+- **Pure TypeScript Git Engine** — runs 100% in the browser with zero backend calls. Supports 17 commands:
+  `add`, `branch`, `checkout`, `cherry-pick`, `commit`, `diff`, `init`, `log`, `merge`, `pull`, `push`, `rebase`, `reflog`, `reset`, `stash`, `status`, `switch`.
+- **Interactive Learn Section** — Git & GitHub Foundations with an interactive Git vs GitHub comparison plus dedicated command lessons (description, purpose, syntax, parameters, examples).
+- **10-Module Learning Path & 20 Missions** — across 4 difficulty tiers (`Easy`, `Medium`, `Hard`, `Pro`).
+- **Git Playground** — isolated sandbox where you can create/edit files, run any Git command, inspect the live SVG commit graph, and reset anytime.
+- **Interactive SVG Commit Graph** — live branch pointers, `HEAD` state, commit nodes, and target ghost overlay.
+- **Visual Conflict & Rebase Tools** — three-panel conflict resolution and interactive rebase editor.
+- **XP, Levels & Achievements** — real progress tracking, skills breakdown, and 8 unlockable achievements stored locally in `localStorage`.
+- **Dark & Light Themes + Responsive PWA** — works across desktop, tablet, and mobile with offline-capable Progressive Web App support.
 
 ## Quick Start
 
@@ -56,21 +51,28 @@ Open `http://localhost:5173` in your browser.
 ## Tech Stack
 
 - **Language:** TypeScript (strict mode)
-- **UI:** React 18 (functional components + hooks)
-- **Styling:** Tailwind CSS
-- **State Management:** React Context + `useReducer`
+- **UI:** React 18 (functional components + hooks) + Lucide icons
+- **Styling:** Tailwind CSS (Dark & Light themes, Inter + JetBrains Mono)
+- **State & Persistence:** React Context + `useReducer` + `localStorage` (`gitsprint-state-v1`, `gitsprint-theme`)
 - **Graph Visualization:** Custom SVG
-- **Build & Test:** Vite + Vitest
+- **PWA & Build:** Web App Manifest + Service Worker (`public/sw.js`), Vite, Vitest
 
 ## Project Structure
 
 ```
+public/
+├── icons/           # PWA app icons (192x192, 512x512)
+├── logo.png         # GitSprint logo
+├── manifest.webmanifest
+└── sw.js            # Offline-capable service worker
 src/
 ├── engine/          # Pure TypeScript Git simulation (parser, runner, store, refs, commands)
 ├── levels/          # 20 data-driven scenarios (tier1–tier4) + win-condition evaluator
-├── components/      # Layout, TopBar, Terminal, GraphPanel, WorkingTreePanel, SlackPanel, Pickers
-├── hooks/           # useGitEngine, useLevel, useTerminal
-└── context/         # GameContext for level navigation, scoring, and state
+├── data/            # Curriculum modules, achievements, command lessons, foundations content
+├── pages/           # Overview, Learn, LearningPath, Missions, Playground, Achievements, Settings
+├── components/      # AppShell, TopBar, Terminal, GraphPanel, WorkingTreePanel, SlackPanel, Pickers
+├── hooks/           # useGitEngine, useLevel, useTerminal, useTheme
+└── context/         # GameContext (navigation, XP, achievements, versioned persistence)
 tests/
 ├── engine/          # Unit tests for parser, runner, and Git commands
 └── levels/          # Level and win-condition tests
